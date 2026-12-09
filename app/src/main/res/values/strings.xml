@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Atlas AI Trader</string>
+    <string name="hero_title">Tereid</string>
+    <string name="hero_subtitle">Android Jetpack Compose Foundation</string>
+    <string name="repo_origin_label">Source Repository</string>
+    <string name="repo_origin_value">baziaime01-netizen/tereid</string>
+    <string name="status_badge">Ready to Build</string>
+    <string name="empty_state_heading">Initial Repository Snapshot</string>
+    <string name="empty_state_body">The imported repository currently contains only README.md (# tereid) with no source modules or endpoints defined yet. This Android shell preserves that minimal baseline without invented mock features.</string>
+    <string name="section_architecture_title">Project Baseline</string>
+    <string name="architecture_ui_label">UI Toolkit</string>
+    <string name="architecture_ui_value">Jetpack Compose &amp; Material 3</string>
+    <string name="architecture_sdk_label">Target SDK</string>
+    <string name="architecture_sdk_value">Android 16 (API 36)</string>
+    <string name="architecture_source_label">Imported Files</string>
+    <string name="architecture_source_value">README.md (# tereid)</string>
+    <string name="icon_content_description">Tereid emblem</string>
+</resources>

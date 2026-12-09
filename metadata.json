@@ -1,0 +1,8 @@
+{
+  "name": "Atlas AI Trader",
+  "description": "Data-driven multi-layer financial market analysis, backtesting, and paper-trading Android app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
