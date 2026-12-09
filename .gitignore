@@ -1,0 +1,24 @@
+# Gradle & Build Outputs
+.gradle/
+build/
+app/build/
+.kotlin/
+.build-outputs/
+captures/
+
+# IDE & Local Config
+.idea/
+*.iml
+local.properties
+.env
+.env.*
+!.env.example
+
+# Sensitive Firebase & Signing Files (must be injected via GitHub Actions Secrets)
+google-services.json
+app/google-services.json
+app/src/main/res/values/firebase_applet_config.xml
+*.keystore
+*.jks
+debug.keystore
+debug.keystore.base64

@@ -3,6 +3,7 @@ package com.example.data.ai
 import android.util.Log
 import com.example.domain.model.SignalReport
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.QuotaExceededException
@@ -49,6 +50,10 @@ class AtlasAiExplainer {
             "deadline exceeded"
         )
     }
+
+    private fun isFirebaseReady(): Boolean = runCatching {
+        FirebaseApp.getInstance()
+    }.isSuccess
 
     private fun createModel(modelName: String, level: ThinkingLevel): GenerativeModel {
         val sysInstruction = content {
@@ -97,6 +102,14 @@ class AtlasAiExplainer {
 
     fun explainReportStream(report: SignalReport): Flow<AiExplanationState> = flow {
         emit(AiExplanationState.Loading)
+        if (!isFirebaseReady()) {
+            emit(
+                AiExplanationState.Error(
+                    "سرویس توضیح هوشمند Firebase در این نسخه پیکربندی نشده است؛ سایر قابلیت‌های تحلیل تکنیکال، بک‌تست و شبیه‌سازی کاملاً فعال هستند."
+                )
+            )
+            return@flow
+        }
         val prompt = buildGroundedPrompt(report)
         try {
             val finalText = try {
